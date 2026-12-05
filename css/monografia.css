@@ -1,0 +1,168 @@
+.mono-section-tag {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1.5px solid var(--border-dark);
+  }
+  
+  .mono-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(229, 142, 74, 0.4);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  
+  .mono-controls-bottom {
+    margin-top: 18px;
+    margin-bottom: 0;
+  }
+  
+  .mono-arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  
+  .mono-arrow-btn.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .mono-status-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .mono-page-counter {
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--text-light);
+  }
+  
+  .mono-page-select {
+    background: var(--bg-surface);
+    color: var(--text-main);
+    border: 1.5px solid var(--border-dark);
+    border-radius: var(--radius-pill);
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .mono-book-stage {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .mono-side-arrow {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid var(--border-dark);
+    background: var(--bg-surface);
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+  }
+  
+  .mono-side-arrow:hover:not(:disabled) {
+    transform: scale(1.06);
+    background: var(--bg-accent);
+  }
+  
+  .mono-side-arrow:disabled,
+  .mono-side-arrow.is-disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .mono-page-card {
+    padding: 28px;
+    border: 2px solid #2b1205;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+  
+  .mono-page-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  
+  .mono-page-badge {
+    background: var(--bg-card);
+    color: var(--text-light);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+  
+  .mono-page-chapter {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  
+  .mono-page-title {
+    font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+    font-weight: 900;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  
+  .mono-page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 0.98rem;
+    color: var(--text-main);
+  }
+  
+  .mono-hint {
+    font-size: 0.85rem;
+    color: #f3c69f;
+  }
+  
+  @media (max-width: 768px) {
+    .mono-book-stage {
+      grid-template-columns: 1fr;
+    }
+  
+    .mono-side-arrow {
+      display: none;
+    }
+  
+    .mono-page-card {
+      padding: 20px;
+    }
+  }
+
+  .mono-visual-wrap {
+    margin-bottom: 16px;
+  }
+  
+  .mono-pdf-page-img {
+    width: 100%;
+    border-radius: 12px;
+    border: 2px solid #2b1205;
+  }

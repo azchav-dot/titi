@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monografía | Santa María Ostuma</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/componentes.css" />
+  <link rel="stylesheet" href="css/infografia.css" />
+  <link rel="stylesheet" href="css/monografia.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Barra superior con botón Inicio solo a la izquierda -->
+    <header class="topbar">
+      <a href="index.html" class="btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span>Inicio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="proceso-creativo.html" class="nav-link">proceso creativo</a>
+        <a href="mega-infografia.html" class="nav-link">mega-infografia</a>
+        <a href="monografia.html" class="nav-link active">monografia</a>
+      </nav>
+    </header>
+
+    <main class="panel-dark" aria-labelledby="titulo-monografia">
+      <div class="info-header">
+        <div>
+          <span class="badge mono-section-tag">SECCIÓN: MONOGRAFÍA</span>
+          <h1 id="titulo-monografia" class="hero-title info-title">Monografía · Santa María Ostuma</h1>
+        </div>
+        <span class="info-tag">Libro Interactivo · monografia-02 a monografia-11</span>
+      </div>
+
+      <!-- Controles superiores para pasar páginas -->
+      <div class="mono-controls-bar">
+        <button type="button" id="btnPrevTop" class="btn mono-arrow-btn" aria-label="Página anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <span id="pageIndicator" class="mono-page-counter">Página 1 de 10</span>
+
+        <button type="button" id="btnNextTop" class="btn btn-primary mono-arrow-btn" aria-label="Página siguiente">
+          <span>Siguiente</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Escenario del libro -->
+      <div class="mono-book-stage">
+        <button type="button" id="btnPrevSide" class="mono-side-arrow" title="Página anterior" aria-label="Página anterior">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <article class="panel-light mono-page-card" id="bookPage">
+          <div class="mono-page-top">
+            <span id="pageBadge" class="mono-page-badge">monografia-02</span>
+            <span id="pageChapter" class="mono-page-chapter"></span>
+          </div>
+          <div id="pageVisualWrap" class="mono-visual-wrap"></div>
+          <h2 id="pageTitle" class="mono-page-title"></h2>
+        </article>
+
+        <button type="button" id="btnNextSide" class="mono-side-arrow" title="Página siguiente" aria-label="Página siguiente">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Controles inferiores -->
+      <div class="mono-controls-bar mono-controls-bottom">
+        <button type="button" id="btnPrevBottom" class="btn mono-arrow-btn" aria-label="Página anterior">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <span id="pageHint" class="mono-hint">Usa las flechas o las teclas ← → para pasar las páginas</span>
+
+        <button type="button" id="btnNextBottom" class="btn btn-primary mono-arrow-btn" aria-label="Página siguiente">
+          <span>Siguiente</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Barra inferior -->
+    <footer class="footer-bar">
+      <span class="footer-label">SANTA MARÍA OSTUMA · SECCIÓN MONOGRAFÍA</span>
+      <div class="footer-icons">
+        <a href="proceso-creativo.html" class="icon-btn" title="Proceso creativo" aria-label="Proceso creativo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </a>
+        <a href="mega-infografia.html" class="icon-btn" title="Mega-infografía" aria-label="Mega-infografía">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+        </a>
+        <a href="monografia.html" class="icon-btn" title="Monografía" aria-label="Monografía">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const bookNames = [
+      "monografia-02",
+      "monografia-03",
+      "monografia-04",
+      "monografia-05",
+      "monografia-06",
+      "monografia-07",
+      "monografia-08",
+      "monografia-09",
+      "monografia-10",
+      "monografia-11"
+    ];
+
+    let currentIndex = 0;
+
+    const pageIndicator = document.getElementById("pageIndicator");
+    const pageBadge = document.getElementById("pageBadge");
+    const pageChapter = document.getElementById("pageChapter");
+    const pageVisualWrap = document.getElementById("pageVisualWrap");
+    const pageTitle = document.getElementById("pageTitle");
+
+    const prevButtons = [
+      document.getElementById("btnPrevTop"),
+      document.getElementById("btnPrevSide"),
+      document.getElementById("btnPrevBottom")
+    ];
+
+    const nextButtons = [
+      document.getElementById("btnNextTop"),
+      document.getElementById("btnNextSide"),
+      document.getElementById("btnNextBottom")
+    ];
+
+    function setImageWithFallback(imgEl, baseName) {
+      const extensions = [".png", ".jpg", ".jpeg", ".webp"];
+      let extIndex = 0;
+
+      imgEl.onerror = function () {
+        extIndex += 1;
+        if (extIndex < extensions.length) {
+          imgEl.src = `imagenes/${baseName}${extensions[extIndex]}`;
+        } else {
+          pageVisualWrap.innerHTML = `<p><strong>No se encontró la imagen:</strong> revisa que <code>${baseName}</code> esté dentro de la carpeta <code>imagenes/</code>.</p>`;
+        }
+      };
+
+      imgEl.src = `imagenes/${baseName}${extensions[0]}`;
+    }
+
+    function renderPage(index) {
+      currentIndex = Math.max(0, Math.min(index, bookNames.length - 1));
+      const baseName = bookNames[currentIndex];
+
+      pageIndicator.textContent = `Página ${currentIndex + 1} de ${bookNames.length}`;
+      pageBadge.textContent = baseName;
+      pageChapter.textContent = `Lámina ${currentIndex + 1} (${baseName})`;
+      pageTitle.textContent = baseName;
+
+      pageVisualWrap.innerHTML = `<img alt="${baseName}" class="mono-pdf-page-img" id="currentBookImg" />`;
+      setImageWithFallback(document.getElementById("currentBookImg"), baseName);
+
+      const isFirst = currentIndex === 0;
+      const isLast = currentIndex === bookNames.length - 1;
+
+      prevButtons.forEach((btn) => {
+        btn.disabled = isFirst;
+        btn.classList.toggle("is-disabled", isFirst);
+      });
+
+      nextButtons.forEach((btn) => {
+        btn.disabled = isLast;
+        btn.classList.toggle("is-disabled", isLast);
+      });
+    }
+
+    prevButtons.forEach((btn) => btn.addEventListener("click", () => renderPage(currentIndex - 1)));
+    nextButtons.forEach((btn) => btn.addEventListener("click", () => renderPage(currentIndex + 1)));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") renderPage(currentIndex - 1);
+      if (e.key === "ArrowRight") renderPage(currentIndex + 1);
+    });
+
+    renderPage(0);
+  </script>
+</body>
+</html>

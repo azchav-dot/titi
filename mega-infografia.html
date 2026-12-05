@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mega-Infografía | Santa María Ostuma</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/componentes.css" />
+  <link rel="stylesheet" href="css/infografia.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Barra superior de navegación -->
+    <header class="topbar">
+      <a href="index.html" class="btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+        </svg>
+        <span>Inicio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="proceso-creativo.html" class="nav-link">proceso creativo</a>
+        <a href="mega-infografia.html" class="nav-link active">mega-infografia</a>
+        <a href="monografia.html" class="nav-link">monografia</a>
+      </nav>
+    </header>
+
+    <main class="panel-dark" aria-labelledby="titulo-mega">
+      <div class="info-header">
+        <div>
+          <span class="badge">SECCIÓN: MEGA-INFOGRAFÍA</span>
+          <h1 id="titulo-mega" class="hero-title info-title">El Oro con Corteza · Santa María Ostuma</h1>
+        </div>
+        <button type="button" id="btnReplay" class="btn btn-primary">↻ Repetir animación</button>
+      </div>
+
+      <!-- Escenario interactivo con animación -->
+      <div id="sceneStage" class="mega-stage is-animating">
+        <!-- Capa 1: Una sola imagen visible a la vez -->
+        <div class="mega-backdrop" id="megaBackdrop">
+          <img
+            id="infografiaImg"
+            alt="Mega-infografía · Santa María Ostuma"
+            class="mega-bg-img"
+            style="display: block;"
+          />
+        </div>
+
+        <!-- Capa 2: Piña entera + cuchillo + piña partida que rueda a la izquierda -->
+        <div class="mega-anim-layer" aria-hidden="true">
+          <img
+            id="imgPinaEntera"
+            alt="Piña entera"
+            class="anim-item anim-pina-entera"
+          />
+
+          <img
+            id="imgCuchillo"
+            alt="Cuchillo"
+            class="anim-item anim-cuchillo"
+          />
+
+          <img
+            id="imgPinaPartida"
+            alt="Piña partida"
+            class="anim-item anim-pina-partida"
+          />
+        </div>
+      </div>
+    </main>
+
+    <!-- Barra inferior -->
+    <footer class="footer-bar">
+      <span class="footer-label">SANTA MARÍA OSTUMA · MEGA-INFOGRAFÍA</span>
+      <div class="footer-icons">
+        <a href="proceso-creativo.html" class="icon-btn" title="Proceso creativo" aria-label="Proceso creativo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+        </a>
+        <a href="mega-infografia.html" class="icon-btn" title="Mega-infografía" aria-label="Mega-infografía">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+        </a>
+        <a href="monografia.html" class="icon-btn" title="Monografía" aria-label="Monografía">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const NOMBRE_MEGA = "mega-infografia-final1_Mesa de trabajo 1";
+    const EXTENSIONES = [".jpg", ".jpeg", ".png", ".webp", ".jfif"];
+
+    const sceneStage = document.getElementById("sceneStage");
+    const btnReplay = document.getElementById("btnReplay");
+    const infografiaImg = document.getElementById("infografiaImg");
+
+    function loadWithExtensions(imgEl, baseName, exts, onSuccess) {
+      let idx = 0;
+      const candidates = [
+        `imagenes/${baseName}${exts[0]}`,
+        `imagenes/${encodeURIComponent(baseName)}${exts[0]}`
+      ];
+
+      for (const ext of exts) {
+        candidates.push(`imagenes/${baseName}${ext}`);
+        candidates.push(`imagenes/${encodeURIComponent(baseName)}${ext}`);
+      }
+
+      const uniqueCandidates = [...new Set(candidates)];
+
+      imgEl.onload = function () {
+        if (typeof onSuccess === "function") onSuccess();
+      };
+
+      imgEl.onerror = function () {
+        idx += 1;
+        if (idx < uniqueCandidates.length) {
+          imgEl.src = uniqueCandidates[idx];
+        }
+      };
+
+      imgEl.src = uniqueCandidates[0];
+    }
+
+    function cargarMegaInfografia() {
+      infografiaImg.style.display = "block";
+      loadWithExtensions(infografiaImg, NOMBRE_MEGA, EXTENSIONES, function () {
+        infografiaImg.style.display = "block";
+      });
+    }
+
+    // Elementos de la animación (locales ligeros)
+    loadWithExtensions(document.getElementById("imgCuchillo"), "cuchillo", [".png", ".jfif", ".jpg", ".jpeg", ".webp"]);
+    loadWithExtensions(document.getElementById("imgPinaEntera"), "piñaentera", [".png", ".jpg", ".jpeg", ".jfif", ".webp"]);
+    loadWithExtensions(document.getElementById("imgPinaPartida"), "lapiñapartida", [".png", ".jpg", ".jpeg", ".jfif", ".webp"]);
+
+    let finishTimer = null;
+
+    function playIntroAnimation() {
+      clearTimeout(finishTimer);
+      sceneStage.classList.remove("is-animating", "is-finished");
+
+      cargarMegaInfografia();
+
+      void sceneStage.offsetWidth;
+      sceneStage.classList.add("is-animating");
+
+      finishTimer = setTimeout(() => {
+        sceneStage.classList.remove("is-animating");
+        sceneStage.classList.add("is-finished");
+        infografiaImg.style.display = "block";
+      }, 4800);
+    }
+
+    btnReplay.addEventListener("click", playIntroAnimation);
+    playIntroAnimation();
+  </script>
+</body>
+</html>

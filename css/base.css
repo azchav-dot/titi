@@ -1,0 +1,38 @@
+:root {
+    --bg-page: #0d0b0a;        /* Fondo negro profundo */
+    --bg-card: #4a210c;        /* Paneles principales marrón-naranja oscuro */
+    --bg-surface: #d47431;     /* Tarjetas interiores naranja cálido */
+    --bg-accent: #e58e4a;      /* Botones y acentos naranja claro */
+    --text-main: #1b0c04;      /* Texto oscuro sobre tarjetas naranjas */
+    --text-light: #fff3e6;     /* Texto claro sobre fondos oscuros */
+    --text-muted: #3b1c0b;     /* Texto secundario sobre tarjetas naranjas */
+    --border-dark: #e58e4a;    /* Bordes visibles sobre el fondo negro */
+    --radius-lg: 28px;
+    --radius-md: 18px;
+    --radius-pill: 999px;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-light);
+    line-height: 1.5;
+    padding: 16px 24px 40px;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+  }

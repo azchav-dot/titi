@@ -1,0 +1,263 @@
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  
+  .info-title {
+    margin-top: 10px;
+  }
+  
+  .info-tag {
+    font-size: 0.85rem;
+    color: #f3c69f;
+  }
+  
+  .info-top-grid {
+    align-items: start;
+  }
+  
+  .info-map-card {
+    text-align: center;
+  }
+  
+  .info-map-img {
+    border-radius: 14px;
+    width: 100%;
+    border: 2px solid #2b1205;
+  }
+  
+  .info-caption {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+    line-height: 1.4;
+  }
+  
+  .info-subtitle {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  
+  .info-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 0.96rem;
+  }
+  
+  .suelo-positiva {
+    background-color: #c86d2d;
+    color: #1b0c04;
+  }
+  
+  .suelo-negativa {
+    background-color: #9e4716;
+    color: #fff3e6;
+  }
+  
+  .suelo-titulo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  
+  .suelo-lista {
+    padding-left: 18px;
+    font-size: 0.94rem;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .footer-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  
+  .footer-icons {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .mega-stage {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 2px solid var(--border-dark);
+    background: #140d08;
+    min-height: 520px;
+  }
+  
+  .mega-backdrop {
+    position: relative;
+    width: 100%;
+  }
+  
+  .mega-bg-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: blur(8px) brightness(0.65);
+    transition: opacity 0.7s ease, filter 0.7s ease;
+  }
+  
+  .mega-final-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+  }
+  
+  .mega-stage.is-finished .mega-final-img {
+    opacity: 1;
+  }
+  
+  .mega-stage.is-finished .mega-bg-img {
+    filter: blur(0px) brightness(1);
+  }
+  
+  .mega-pdf-frame {
+    width: 100%;
+    height: 680px;
+    border: none;
+    display: block;
+  }
+  
+  /* Capa de animación frontal */
+  .mega-anim-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  
+  .anim-item {
+    position: absolute;
+    opacity: 0;
+    mix-blend-mode: multiply;
+  }
+  
+  /* Piña entera bien grande (cerca de la mitad del diseño) */
+  .anim-pina-entera {
+    top: 50%;
+    left: 50%;
+    width: 44%;
+    max-width: 460px;
+    min-width: 240px;
+    height: auto;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  
+  /* Cuchillo grande que baja y corta a la mitad */
+  .anim-cuchillo {
+    top: -320px;
+    left: 53%;
+    width: 42%;
+    max-width: 440px;
+    min-width: 230px;
+    height: auto;
+    transform: translateX(-35%) rotate(-20deg);
+  }
+  
+  /* Piña partida grande que rueda y cae a la izquierda */
+  .anim-pina-partida {
+    top: 48%;
+    left: 48%;
+    width: 38%;
+    max-width: 400px;
+    min-width: 210px;
+    height: auto;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  
+  .mega-stage.is-animating .anim-pina-entera {
+    animation: pinaEntraYCorta 1.8s ease forwards;
+  }
+  
+  .mega-stage.is-animating .anim-cuchillo {
+    animation: cuchilloCorta 1.6s ease 0.65s forwards;
+  }
+  
+  .mega-stage.is-animating .anim-pina-partida {
+    animation: pinaPartidaRuedaALaIzquierda 2.6s cubic-bezier(0.22, 0.85, 0.35, 1) 1.95s forwards;
+  }
+  
+  @keyframes pinaEntraYCorta {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.55);
+    }
+    35% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
+    78% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-55%, -45%) scale(0.92);
+    }
+  }
+  
+  @keyframes cuchilloCorta {
+    0% {
+      opacity: 0;
+      top: -310px;
+      transform: translateX(-25%) rotate(-22deg);
+    }
+    35% {
+      opacity: 1;
+      top: 25%;
+      transform: translateX(-35%) rotate(5deg);
+    }
+    72% {
+      opacity: 1;
+      top: 45%;
+      transform: translateX(-35%) rotate(14deg);
+    }
+    100% {
+      opacity: 0;
+      top: 66%;
+      transform: translateX(-35%) rotate(22deg);
+    }
+  }
+  
+  @keyframes pinaPartidaRuedaALaIzquierda {
+    0% {
+      opacity: 1;
+      top: 47%;
+      left: 48%;
+      transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    }
+    55% {
+      opacity: 1;
+      top: 52%;
+      left: 29%;
+      transform: translate(-50%, -50%) rotate(-360deg) scale(0.85);
+    }
+    92% {
+      opacity: 1;
+      top: 32%;
+      left: 19%;
+      transform: translate(-50%, -50%) rotate(-540deg) scale(0.68);
+    }
+    100% {
+      opacity: 0;
+      top: 32%;
+      left: 19%;
+      transform: translate(-50%, -50%) rotate(-540deg) scale(0.68);
+    }
+  }

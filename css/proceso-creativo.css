@@ -1,0 +1,155 @@
+.pc-section {
+    margin-bottom: 24px;
+  }
+  
+  .pc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  
+  .pc-title {
+    margin-top: 8px;
+  }
+  
+  .pc-tag {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #f3c69f;
+  }
+  
+  .pc-concept-card,
+  .pc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .pc-pill {
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(43, 18, 5, 0.12);
+    color: var(--text-main);
+  }
+  
+  .pc-subtitle {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  
+  .pc-text {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-main);
+  }
+  
+  .pc-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .pc-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .pc-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  
+  .pc-media-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: center;
+  }
+  
+  .pc-img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #2b1205;
+    background: #ffffff;
+  }
+  
+  .pc-img-contain {
+    object-fit: contain;
+    padding: 8px;
+  }
+  
+  .pc-sketch-card {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  
+  .pc-sketch-img {
+    max-height: 380px;
+    object-fit: contain;
+    padding: 8px;
+  }
+  
+  .pc-caption {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-main);
+  }
+  
+  .pc-icon-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+  }
+  
+  .pc-icon-img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+  
+  .pc-icon-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  
+  .footer-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  
+  .footer-icons {
+    display: flex;
+    gap: 8px;
+  }
+  
+  @media (max-width: 900px) {
+    .pc-grid-3,
+    .pc-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 620px) {
+    .pc-grid-2,
+    .pc-grid-3,
+    .pc-grid-4 {
+      grid-template-columns: 1fr;
+    }
+  }
